@@ -34,7 +34,7 @@ class PclConan(ConanFile):
         "keypoints": [True, False],
         "ml": [True, False],
         "octree": [True, False],
-        "outofcore": [True, False],
+        "outofcore": [True, False],  # TODO: add cjson dependency if True
         "people": [True, False],
         "recognition": [True, False],
         "registration": [True, False],
@@ -457,6 +457,7 @@ class PclConan(ConanFile):
         tc.cache_variables["WITH_CUDA"] = self._is_enabled("cuda")
         tc.cache_variables["BUILD_CUDA"] = self._is_enabled("cuda")
         tc.cache_variables["BUILD_GPU"] = self._is_enabled("cuda")
+        tc.cache_variables["WITH_SYSTEM_CJSON"] = False
         tc.cache_variables["WITH_SYSTEM_ZLIB"] = True
         tc.cache_variables["PCL_ONLY_CORE_POINT_TYPES"] = self.options.precompile_only_core_point_types
         # The default False setting breaks OpenGL detection in CMake
